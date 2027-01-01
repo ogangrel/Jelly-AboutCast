@@ -1,0 +1,16 @@
+---
+name: "AboutCast"
+guid: "4c98c92e-d3dc-4fd1-8cfc-1fe90dbdd747"
+version: "1.0.0.0"
+targetAbi: "12.4.0.0"
+framework: "net10.0"
+overview: "Displays TMDb-style movie and TV filmographies on actor pages."
+description: >
+  Fetches an actor's full movie and TV filmography from TMDb and renders a Known For
+  shelf and unified chronological Acting list with direct links to items in your Jellyfin library.
+category: "Metadata"
+owner: "ogangrel"
+artifacts:
+  - "Jellyfin.Plugin.AboutCast.dll"
+changelog: >
+  Initial release of AboutCast.

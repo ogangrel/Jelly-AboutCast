@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>AboutCast</title>
+</head>
+<body>
+	<div id="AboutCastConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button">
+		<div data-role="content">
+			<div class="content-primary">
+				<form id="AboutCastConfigForm">
+					<div class="inputContainer">
+						<label class="inputLabel inputLabelUnfocused" for="TmdbApiKey">TMDb API Key (v3 auth)</label>
+						<input id="TmdbApiKey" name="TmdbApiKey" type="text" is="emby-input" />
+						<div class="fieldDescription">Your TMDb v3 API key from themoviedb.org/settings/api.</div>
+					</div>
+					<div class="inputContainer">
+						<label class="inputLabel inputLabelUnfocused" for="Language">Language</label>
+						<input id="Language" name="Language" type="text" is="emby-input" placeholder="en-US" />
+						<div class="fieldDescription">TMDb language code (e.g., en-US, pt-BR).</div>
+					</div>
+					<div class="inputContainer">
+						<label class="inputLabel inputLabelUnfocused" for="CacheMinutes">Cache Duration (minutes)</label>
+						<input id="CacheMinutes" name="CacheMinutes" type="number" is="emby-input" min="5" />
+					</div>
+					<div>
+						<button is="emby-button" type="submit" class="raised button-submit block emby-button">
+							<span>Save</span>
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+		<script type="text/javascript">
+			var AboutCastConfig = {
+				pluginUniqueId: '4c98c92e-d3dc-4fd1-8cfc-1fe90dbdd747'
+			};
+
+			document.querySelector('#AboutCastConfigPage')
+				.addEventListener('pageshow', function () {
+					Dashboard.showLoadingMsg();
+					ApiClient.getPluginConfiguration(AboutCastConfig.pluginUniqueId).then(function (config) {
+						document.querySelector('#TmdbApiKey').value = config.TmdbApiKey || '';
+						document.querySelector('#Language').value = config.Language || 'en-US';
+						document.querySelector('#CacheMinutes').value = config.CacheMinutes || 360;
+						Dashboard.hideLoadingMsg();
+					});
+				});
+
+			document.querySelector('#AboutCastConfigForm')
+				.addEventListener('submit', function (e) {
+					e.preventDefault();
+					Dashboard.showLoadingMsg();
+					ApiClient.getPluginConfiguration(AboutCastConfig.pluginUniqueId).then(function (config) {
+						config.TmdbApiKey = document.querySelector('#TmdbApiKey').value.trim();
+						config.Language = document.querySelector('#Language').value.trim() || 'en-US';
+						config.CacheMinutes = parseInt(document.querySelector('#CacheMinutes').value, 10) || 360;
+						ApiClient.updatePluginConfiguration(AboutCastConfig.pluginUniqueId, config).then(function (result) {
+							Dashboard.processPluginConfigurationUpdateResult(result);
+						});
+					});
+					return false;
+				});
+		</script>
+	</div>
+</body>
+</html>

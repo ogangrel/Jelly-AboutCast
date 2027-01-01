@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "4c98c92e-d3dc-4fd1-8cfc-1fe90dbdd747",
+    "name": "AboutCast",
+    "description": "Displays TMDb-style movie and TV filmographies on actor pages.",
+    "overview": "Displays TMDb-style movie and TV filmographies on actor pages.",
+    "owner": "ogangrel",
+    "category": "Metadata",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "Initial release of AboutCast.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/ogangrel/Jelly-AboutCast/releases/download/v1.0.0/Jellyfin.Plugin.AboutCast_1.0.0.0.zip",
+        "checksum": "9EA4CE18D4BB6F008D1C1D77A752EB80",
+        "timestamp": "2027-01-01T05:58:06Z"
+      }
+    ]
+  }
+]
