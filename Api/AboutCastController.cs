@@ -82,6 +82,7 @@ public class AboutCastController : ControllerBase
 		var cacheKey = $"aboutcast:{personId}:{config.Language}";
 		if (_cache.TryGetValue(cacheKey, out FilmographyResponse? cached) && cached is not null)
 		{
+			cached.HideNativeFilmography = config.HideNativeFilmography;
 			return Ok(cached);
 		}
 
@@ -168,11 +169,13 @@ public class AboutCastController : ControllerBase
 		// Deduplicate & sort newest first (items without release dates at the top as upcoming, just like TMDb)
 		var response = new FilmographyResponse
 		{
-			TmdbPersonId = tmdbPersonId,
-			ActorName    = person.Name,
-			Movies       = DeduplicateAndSort(movies),
-			TvShows      = DeduplicateAndSort(tvShows)
+			TmdbPersonId          = tmdbPersonId,
+			ActorName             = person.Name,
+			HideNativeFilmography = config.HideNativeFilmography,
+			Movies                = DeduplicateAndSort(movies),
+			TvShows               = DeduplicateAndSort(tvShows)
 		};
+
 
 		var ttl = TimeSpan.FromMinutes(Math.Max(5, config.CacheMinutes));
 		_cache.Set(cacheKey, response, ttl);
@@ -233,10 +236,11 @@ public class AboutCastController : ControllerBase
 
 public class FilmographyResponse
 {
-	public string           TmdbPersonId { get; set; } = string.Empty;
-	public string           ActorName    { get; set; } = string.Empty;
-	public List<CreditItem> Movies       { get; set; } = new();
-	public List<CreditItem> TvShows      { get; set; } = new();
+	public string           TmdbPersonId          { get; set; } = string.Empty;
+	public string           ActorName             { get; set; } = string.Empty;
+	public bool             HideNativeFilmography { get; set; }
+	public List<CreditItem> Movies                { get; set; } = new();
+	public List<CreditItem> TvShows               { get; set; } = new();
 }
 
 public class CreditItem

@@ -23,6 +23,13 @@
 						<label class="inputLabel inputLabelUnfocused" for="CacheMinutes">Cache Duration (minutes)</label>
 						<input id="CacheMinutes" name="CacheMinutes" type="number" is="emby-input" min="5" />
 					</div>
+					<div class="checkboxContainer checkboxContainer-withDescription">
+						<label class="emby-checkbox-label">
+							<input id="HideNativeFilmography" name="HideNativeFilmography" type="checkbox" is="emby-checkbox" />
+							<span>Hide Jellyfin's built-in Movies and Shows sections</span>
+						</label>
+						<div class="fieldDescription">Hides the default local Movies and Shows rows on actor pages when AboutCast is active.</div>
+					</div>
 					<div>
 						<button is="emby-button" type="submit" class="raised button-submit block emby-button">
 							<span>Save</span>
@@ -40,9 +47,10 @@
 				.addEventListener('pageshow', function () {
 					Dashboard.showLoadingMsg();
 					ApiClient.getPluginConfiguration(AboutCastConfig.pluginUniqueId).then(function (config) {
-						document.querySelector('#TmdbApiKey').value = config.TmdbApiKey || '';
-						document.querySelector('#Language').value = config.Language || 'en-US';
-						document.querySelector('#CacheMinutes').value = config.CacheMinutes || 360;
+						document.querySelector('#TmdbApiKey'           ).value = config.TmdbApiKey || '';
+						document.querySelector('#Language'             ).value = config.Language || 'en-US';
+						document.querySelector('#CacheMinutes'         ).value = config.CacheMinutes || 360;
+						document.querySelector('#HideNativeFilmography').checked = config.HideNativeFilmography !== false;
 						Dashboard.hideLoadingMsg();
 					});
 				});
@@ -52,9 +60,10 @@
 					e.preventDefault();
 					Dashboard.showLoadingMsg();
 					ApiClient.getPluginConfiguration(AboutCastConfig.pluginUniqueId).then(function (config) {
-						config.TmdbApiKey = document.querySelector('#TmdbApiKey').value.trim();
-						config.Language = document.querySelector('#Language').value.trim() || 'en-US';
-						config.CacheMinutes = parseInt(document.querySelector('#CacheMinutes').value, 10) || 360;
+						config.TmdbApiKey            =          document.querySelector('#TmdbApiKey'           ).value.trim();
+						config.Language              =          document.querySelector('#Language'             ).value.trim() || 'en-US';
+						config.CacheMinutes          = parseInt(document.querySelector('#CacheMinutes'         ).value, 10  ) || 360;
+						config.HideNativeFilmography =          document.querySelector('#HideNativeFilmography').checked;
 						ApiClient.updatePluginConfiguration(AboutCastConfig.pluginUniqueId, config).then(function (result) {
 							Dashboard.processPluginConfigurationUpdateResult(result);
 						});

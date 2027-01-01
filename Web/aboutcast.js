@@ -9,14 +9,9 @@
 		const style = document.createElement('style');
 		style.id = 'aboutcast-styles';
 		style.textContent = `
-			.detailPageSecondaryContainer {
-				padding-top: 0;
-				padding-bottom: 0 !important;
-			}
-
 			.aboutcast-wrapper {
 				margin-top: 2em;
-				padding: 0 3.3%;
+				padding: 0 0.6em;
 			}
 			.aboutcast-section {
 				margin-bottom: 2.4em;
@@ -208,6 +203,41 @@
 			.replace(/"/g, '&quot;');
 	}
 
+	function applyNativeFilmographyVisibility(activePage, shouldHide) {
+		const targets = activePage.querySelectorAll('#listChildrenCollapsible:not(.hide) .verticalSection:not(.hide)');
+		targets.forEach(section => {
+			if (section.closest('.aboutcast-wrapper')) return;
+			section.style.display = shouldHide ? 'none' : '';
+		});
+	}
+
+	function toggleNativeFilmography(activePage, shouldHide) {
+		applyNativeFilmographyVisibility(activePage, shouldHide);
+
+		// Disconnect any previous observer on this page
+		if (activePage._aboutcastObserver) {
+			activePage._aboutcastObserver.disconnect();
+			activePage._aboutcastObserver = null;
+		}
+
+		if (!shouldHide) return;
+
+		// Watch for native shelves that Jellyfin renders asynchronously after viewshow
+		const observer = new MutationObserver(() => {
+			applyNativeFilmographyVisibility(activePage, true);
+		});
+		observer.observe(activePage, { childList: true, subtree: true });
+		activePage._aboutcastObserver = observer;
+
+		// Stop observing after 4 seconds once initial render settles
+		setTimeout(() => {
+			if (activePage._aboutcastObserver === observer) {
+				observer.disconnect();
+				activePage._aboutcastObserver = null;
+			}
+		}, 4000);
+	}
+
 	function getCreditHref(item) {
 		if (item.LocalItemId) {
 			return `#!/details?id=${encodeURIComponent(item.LocalItemId)}`;
@@ -334,8 +364,12 @@
 			</div>
 		`;
 
-		const detailContent = activePage.querySelector('.detailPageContent') || activePage;
-		detailContent.appendChild(container);
+		const detailSection = activePage.querySelector('.detailSection')
+		                   || activePage.querySelector('.detailPageContent')
+		                   || activePage;
+		detailSection.appendChild(container);
+
+		toggleNativeFilmography(activePage, Boolean(data.HideNativeFilmography));
 	}
 
 	function getPersonIdFromHash() {

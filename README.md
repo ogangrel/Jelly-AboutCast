@@ -11,4 +11,6 @@ Add the repository:
 https://raw.githubusercontent.com/ogangrel/Jelly-AboutCast/main/manifest.json
 ```
 
+After add repository and install the plugin, remember to restart Jellyfin.
+
 You need to create an API Key on [TMDB - The Movie Database](https://www.themoviedb.org/settings/api) to use this plugin.
