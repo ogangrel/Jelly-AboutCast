@@ -8,12 +8,12 @@
     "category": "Metadata",
     "versions": [
       {
-        "version": "1.0.1.0",
-        "changelog": "Layout improvement.",
+        "version": "1.0.2.0",
+        "changelog": "internationalization.",
         "targetAbi": "12.4.0.0",
-        "sourceUrl": "https://github.com/ogangrel/Jelly-AboutCast/releases/download/v1.0.1/Jellyfin.Plugin.AboutCast_1.0.1.0.zip",
-        "checksum": "1EB6700CE081C4581CC4A210F752103E",
-        "timestamp": "2027-01-01T06:49:36Z"
+        "sourceUrl": "https://github.com/ogangrel/Jelly-AboutCast/releases/download/v1.0.2/Jellyfin.Plugin.AboutCast_1.0.2.0.zip",
+        "checksum": "7667EC615C0912C5DFF77FA0F2F2ED9A",
+        "timestamp": "2027-01-01T14:51:52Z"
       }
     ]
   }

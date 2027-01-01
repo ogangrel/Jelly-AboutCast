@@ -4,6 +4,20 @@
 	const TMDB_IMG_BASE = ['https:/', 'image.tmdb.org', 't', 'p', 'w342'].join('/');
 	const TMDB_WEB_BASE = ['https:/', 'www.themoviedb.org'].join('/');
 
+	const TRANSLATIONS = {
+		'en'   : { knownFor: 'Known For', acting: 'Acting', inLibrary: 'In Library', asRole: 'as', episode: 'episode', episodes: 'episodes' },
+		'pt-br': { knownFor: 'Conhecido(a) por', acting: 'Atuação', inLibrary: 'Na Biblioteca', asRole: 'como', episode: 'episódio', episodes: 'episódios' },
+		'pt'   : { knownFor: 'Conhecido(a) por', acting: 'Representação', inLibrary: 'Na Biblioteca', asRole: 'como', episode: 'episódio', episodes: 'episódios' },
+		'es'   : { knownFor: 'Conocido por', acting: 'Interpretación', inLibrary: 'En la biblioteca', asRole: 'como', episode: 'episodio', episodes: 'episodios' },
+		'fr'   : { knownFor: 'Connu(e) pour', acting: 'Interprétation', inLibrary: 'Dans la bibliothèque', asRole: 'dans le rôle de', episode: 'épisode', episodes: 'épisodes' },
+		'de'   : { knownFor: 'Bekannt für', acting: 'Schauspiel', inLibrary: 'In der Mediathek', asRole: 'als', episode: 'Folge', episodes: 'Folgen' },
+		'it'   : { knownFor: 'Conosciuto per', acting: 'Recitazione', inLibrary: 'Nella libreria', asRole: 'nel ruolo di', episode: 'episodio', episodes: 'episodi' },
+		'ja'   : { knownFor: '主な出演作', acting: '出演', inLibrary: 'ライブラリ内', asRole: '役:', episode: '話', episodes: '話' },
+		'ko'   : { knownFor: '대표작', acting: '출연', inLibrary: '라이브러리 보유', asRole: '역:', episode: '회', episodes: '회' },
+		'zh'   : { knownFor: '知名作品', acting: '参演作品', inLibrary: '媒体库中', asRole: '饰', episode: '集', episodes: '集' },
+		'ru'   : { knownFor: 'Известность за', acting: 'Актёр', inLibrary: 'В библиотеке', asRole: 'в роли', episode: 'эпизод', episodes: 'эпизодов' }
+	};
+
 	function injectStyles() {
 		if (document.getElementById('aboutcast-styles')) return;
 		const style = document.createElement('style');
@@ -203,6 +217,24 @@
 			.replace(/"/g, '&quot;');
 	}
 
+	function getUiLang() {
+		const raw = (
+			document.documentElement.lang ||
+			localStorage.getItem('userDisplayLanguage') ||
+			navigator.language ||
+			'en'
+		).toLowerCase().replace('_', '-');
+
+		if (TRANSLATIONS[raw]) return raw;
+		const base = raw.split('-')[0];
+		return TRANSLATIONS[base] ? base : 'en';
+	}
+
+	function t(key) {
+		const lang = getUiLang();
+		return (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || TRANSLATIONS.en[key] || key;
+	}
+
 	function applyNativeFilmographyVisibility(activePage, shouldHide) {
 		const targets = activePage.querySelectorAll('#listChildrenCollapsible:not(.hide) .verticalSection:not(.hide)');
 		targets.forEach(section => {
@@ -259,7 +291,7 @@
 			const isLocal = Boolean(item.LocalItemId);
 			const targetAttr = isLocal ? '' : ' target="_blank" rel="noopener noreferrer"';
 			const badge = isLocal
-				? '<span class="aboutcast-badge aboutcast-badge-local">In Library</span>'
+				? `<span class="aboutcast-badge aboutcast-badge-local">${escapeHtml(t('inLibrary'))}</span>`
 				: '<span class="aboutcast-badge aboutcast-badge-tmdb">TMDb</span>';
 
 			return `
@@ -277,7 +309,7 @@
 		return `
 			<div class="aboutcast-section">
 				<div class="aboutcast-header">
-					<h2>Known For</h2>
+					<h2>${escapeHtml(t('knownFor'))}</h2>
 				</div>
 				<div class="aboutcast-knownfor-scroller">${cardsHtml}</div>
 			</div>
@@ -311,14 +343,15 @@
 			const typeIcon = isTv
 				? '<span class="material-icons tv aboutcast-type-icon" title="TV Show" aria-hidden="true"></span>'
 				: '<span class="material-icons movie aboutcast-type-icon" title="Movie" aria-hidden="true"></span>';
+			const epWord = item.EpisodeCount === 1 ? t('episode') : t('episodes');
 			const epLabel = item.EpisodeCount
-				? `<span class="aboutcast-episodes">(${item.EpisodeCount} episode${item.EpisodeCount === 1 ? '' : 's'})</span>`
+				? `<span class="aboutcast-episodes">(${item.EpisodeCount} ${escapeHtml(epWord)})</span>`
 				: '';
 			const charLabel = item.Character
-				? `<span class="aboutcast-role-char">as ${escapeHtml(item.Character)}</span>`
+				? `<span class="aboutcast-role-char">${escapeHtml(t('asRole'))} ${escapeHtml(item.Character)}</span>`
 				: '';
 			const localPill = isLocal
-				? '<span class="aboutcast-pill-local">In Library</span>'
+				? `<span class="aboutcast-pill-local">${escapeHtml(t('inLibrary'))}</span>`
 				: '';
 
 			return `
@@ -339,7 +372,7 @@
 		return `
 			<div class="aboutcast-section">
 				<div class="aboutcast-header">
-					<h2>Acting<span class="aboutcast-count">(${items.length})</span></h2>
+					<h2>${escapeHtml(t('acting'))}<span class="aboutcast-count">(${items.length})</span></h2>
 				</div>
 				<div class="aboutcast-credits-list">${rowsHtml}</div>
 			</div>
