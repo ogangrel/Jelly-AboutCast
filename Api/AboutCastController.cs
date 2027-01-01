@@ -58,6 +58,23 @@ public class AboutCastController : ControllerBase
 		return File(stream, "application/javascript; charset=utf-8");
 	}
 
+	[HttpGet("images/tmdb.png")]
+	[AllowAnonymous]
+	[Produces("image/png")]
+	public IActionResult GetTmdbLogo()
+	{
+		var assembly     = typeof(Plugin).Assembly;
+		var resourceName = $"{assembly.GetName().Name}.Web.images.tmdb.png";
+		var stream       = assembly.GetManifestResourceStream(resourceName);
+
+		if (stream is null)
+		{
+			return NotFound();
+		}
+
+		return File(stream, "image/png");
+	}
+
 	[HttpGet("Credits/{personId:guid}")]
 	[ProducesResponseType(StatusCodes.Status200OK)]
 	[ProducesResponseType(StatusCodes.Status400BadRequest)]

@@ -1,4 +1,4 @@
-# Jelly-AboutCat
+# Jelly-AboutCast
 
 Fetches an actor's full movie and TV filmography from TMDb and renders a Known For
 shelf and unified chronological Acting list with direct links to items in your Jellyfin library.

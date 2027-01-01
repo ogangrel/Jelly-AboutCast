@@ -8,12 +8,12 @@
     "category": "Metadata",
     "versions": [
       {
-        "version": "1.0.2.0",
-        "changelog": "internationalization.",
+        "version": "1.0.3.0",
+        "changelog": "Correct typo and add TMDB logo.",
         "targetAbi": "12.4.0.0",
-        "sourceUrl": "https://github.com/ogangrel/Jelly-AboutCast/releases/download/v1.0.2/Jellyfin.Plugin.AboutCast_1.0.2.0.zip",
-        "checksum": "7667EC615C0912C5DFF77FA0F2F2ED9A",
-        "timestamp": "2027-01-01T14:51:52Z"
+        "sourceUrl": "https://github.com/ogangrel/Jelly-AboutCast/releases/download/v1.0.3/Jellyfin.Plugin.AboutCast_1.0.3.0.zip",
+        "checksum": "B0F3B90454B0853F063F1EA72CD6B7D4",
+        "timestamp": "2027-01-01T18:32:47Z"
       }
     ]
   }

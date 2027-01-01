@@ -50,6 +50,7 @@
 				display: flex;
 				gap: 1em;
 				overflow-x: auto;
+				padding-top: 4px;
 				padding-bottom: 0.8em;
 				scrollbar-width: thin;
 			}
@@ -189,10 +190,18 @@
 				border: 1px solid rgba(0, 164, 220, 0.4);
 			}
 			.aboutcast-attribution {
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+				gap: 0.5em;
 				font-size: 0.8em;
-				opacity: 0.55;
-				margin-top: 0.5em;
-				text-align: right;
+				opacity: 0.7;
+				margin-top: 1em;
+				margin-right: 1em;
+			}
+			.aboutcast-attribution a {
+				display: inline-flex;
+				align-items: center;
 			}
 			.aboutcast-credit-row.is-year-break {
 				border-top: 2px solid rgba(255, 255, 255, 0.16);
@@ -205,7 +214,14 @@
 			.aboutcast-credit-row.is-local .aboutcast-type-icon {
 				color: #4cc2f1;
 				opacity: 0.95;
-			}		`;
+			}
+			IMG.aboutcast-tmdb-logo {
+				height: 22px;
+				width: auto;
+				object-fit: contain;
+				display: block;
+			}
+		`;
 		document.head.appendChild(style);
 	}
 
@@ -287,12 +303,13 @@
 		if (!combined.length) return '';
 
 		const cardsHtml = combined.map(item => {
-			const href = getCreditHref(item);
-			const isLocal = Boolean(item.LocalItemId);
-			const targetAttr = isLocal ? '' : ' target="_blank" rel="noopener noreferrer"';
-			const badge = isLocal
+			const href        = getCreditHref(item);
+			const isLocal     = Boolean(item.LocalItemId);
+			const targetAttr  = isLocal ? '' : ' target="_blank" rel="noopener noreferrer"';
+			const tmdbLogoUrl = ApiClient.getUrl('AboutCast/images/tmdb.png');
+			const badge       = isLocal
 				? `<span class="aboutcast-badge aboutcast-badge-local">${escapeHtml(t('inLibrary'))}</span>`
-				: '<span class="aboutcast-badge aboutcast-badge-tmdb">TMDb</span>';
+				: `<span class="aboutcast-badge aboutcast-badge-tmdb"><img class="aboutcast-tmdb-logo" src="${escapeHtml(tmdbLogoUrl)}" alt="TMDB" /></span>`;
 
 			return `
 				<a class="aboutcast-card" href="${href}"${targetAttr}>
@@ -385,15 +402,19 @@
 		const existing = activePage.querySelector('.aboutcast-wrapper');
 		if (existing) existing.remove();
 
-		const allCredits = mergeAndSortCredits(data.Movies, data.TvShows);
+		const allCredits  = mergeAndSortCredits(data.Movies, data.TvShows);
 
-		const container = document.createElement('div');
+		const tmdbLogoUrl = ApiClient.getUrl('AboutCast/images/tmdb.png');
+		const container   = document.createElement('div');
 		container.className = 'aboutcast-wrapper';
 		container.innerHTML = `
 			${renderKnownFor(data.Movies || [], data.TvShows || [])}
 			${renderActingSection(allCredits)}
 			<div class="aboutcast-attribution">
-				Filmography data provided by <a href="${TMDB_WEB_BASE}/person/${encodeURIComponent(data.TmdbPersonId)}" target="_blank" rel="noopener noreferrer">TMDb</a>.
+				<span>Filmography data provided by</span>
+				<a href="${TMDB_WEB_BASE}/person/${encodeURIComponent(data.TmdbPersonId)}" target="_blank" rel="noopener noreferrer">
+					<img class="aboutcast-tmdb-logo" src="${escapeHtml(tmdbLogoUrl)}" alt="TMDB" />
+				</a>
 			</div>
 		`;
 
